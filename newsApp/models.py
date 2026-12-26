@@ -49,6 +49,7 @@ class Article(BaseModel):
     published_at = models.DateTimeField(null=True, blank=True)
     tag = models.CharField(max_length=100, choices=TagChoices.choices, null=True, blank=True)
     related_keywords = models.JSONField(default=list, blank=True, null=True)
+    scheduled_at = models.DateTimeField(null=True, blank=True)
     
     def save(self, *args, **kwargs):
         if self.title:

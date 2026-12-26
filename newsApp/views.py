@@ -36,9 +36,9 @@ class ArticleListCreateView(generics.ListCreateAPIView):
     serializer_class = ArticleSerializer
     permission_classes = [IsAdminOrReadOnly]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    filterset_fields = ['category', 'is_published', 'tag' , 'slug']
+    filterset_fields = ['category', 'is_published', 'tag', 'slug', 'scheduled_at']
     search_fields = ['title', 'summary', 'slug']
-    ordering_fields = ['updated_at', 'created_at', 'title']
+    ordering_fields = ['updated_at', 'created_at', 'title', 'scheduled_at', 'published_at']
     ordering = ['-updated_at']
     pagination_class = StandardResultsSetPagination
 
